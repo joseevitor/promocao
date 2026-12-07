@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#c2410c">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Promoção Biscoitos X</title>
+</head>
+<body>
+  <header>
+    <h1>🍪 Promoção Biscoitos X</h1>
+    <div id="usuarioLogado" class="escondido">
+      Olá, <strong id="nomeUsuario"></strong>
+      <button id="btnSair" class="pequeno">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== TELA DE LOGIN / CADASTRO ========== -->
+    <section id="telaLogin">
+      <p>Entre ou crie uma conta para cadastrar os QR Codes das suas embalagens.</p>
+      <form id="formLogin">
+        <label>Usuário
+          <input id="inputUsuario" type="text" autocomplete="username" required minlength="3">
+        </label>
+        <label>Senha
+          <input id="inputSenha" type="password" autocomplete="current-password" required minlength="4">
+        </label>
+        <button type="submit" id="btnEntrar">Entrar</button>
+        <button type="button" id="btnCriarConta" class="secundario">Criar conta</button>
+      </form>
+    </section>
+
+    <!-- ========== TELA PRINCIPAL ========== -->
+    <section id="telaApp" class="escondido">
+
+      <div class="cartao">
+        <h2>Notificações</h2>
+        <p id="statusPush">Ative para ser avisado se você for sorteado.</p>
+        <button id="btnPush">Ativar notificações</button>
+      </div>
+
+      <div class="cartao">
+        <h2>Cadastrar QR Code</h2>
+        <div id="leitor"></div>
+        <button id="btnCamera">Ler QR Code com a câmera</button>
+        <button id="btnPararCamera" class="secundario escondido">Parar câmera</button>
+
+        <p class="separador">ou digite o código da embalagem:</p>
+        <form id="formManual">
+          <input id="inputCodigo" type="text" placeholder="Código" required>
+          <button type="submit">Cadastrar</button>
+        </form>
+
+        <p id="mensagem" role="status"></p>
+      </div>
+
+      <div class="cartao">
+        <h2>Meus QR Codes (<span id="total">0</span>)</h2>
+        <ul id="listaCodigos"></ul>
+        <p id="listaVazia">Você ainda não cadastrou nenhum código.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- biblioteca de leitura de QR Code (a da aula) -->
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="app.js"></script>
+</body>
+</html>

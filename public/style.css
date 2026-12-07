@@ -1,0 +1,141 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fff7e6;
+  color: #333;
+}
+
+header {
+  background: #c2410c;
+  color: white;
+  padding: 12px 16px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+#usuarioLogado {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.cartao {
+  background: white;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.cartao h2 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="password"] {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  font-size: 16px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+button {
+  padding: 10px 16px;
+  font-size: 15px;
+  border: none;
+  border-radius: 4px;
+  background: #c2410c;
+  color: white;
+  cursor: pointer;
+  margin-right: 6px;
+  margin-top: 4px;
+}
+
+button.secundario {
+  background: #6b7280;
+}
+
+button.pequeno {
+  padding: 4px 10px;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+.escondido {
+  display: none;
+}
+
+#leitor {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+#formManual {
+  display: flex;
+  gap: 6px;
+}
+
+#formManual input {
+  margin-top: 0;
+}
+
+#formManual button {
+  margin: 0;
+}
+
+.separador {
+  margin: 14px 0 6px;
+  font-size: 14px;
+  color: #666;
+}
+
+#mensagem {
+  min-height: 20px;
+  font-weight: bold;
+}
+
+#mensagem.ok { color: #15803d; }
+#mensagem.erro { color: #b91c1c; }
+
+#listaCodigos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#listaCodigos li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 15px;
+}
+
+#listaCodigos .data {
+  color: #777;
+  font-size: 13px;
+}
