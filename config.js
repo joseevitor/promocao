@@ -1,7 +1,5 @@
-// ============================================================
 // Configurações que o servidor E a ferramenta de linha de comando
 // (manda_msg.js) usam: conexão com o MongoDB e as chaves do push.
-// ============================================================
 const fs = require('fs');
 const path = require('path');
 const webpush = require('web-push');
@@ -40,14 +38,14 @@ webpush.setVapidDetails(
   chaves.privateKey
 );
 
-// ---- MongoDB ----
+//MongoDB
 const URL_MONGO = process.env.PROMOCAO_MONGODB_URI || 'mongodb://127.0.0.1:27017';
 const cliente = new MongoClient(URL_MONGO);
 
 // conecta e devolve o banco "promocao".
 // Aproveito pra criar os índices únicos:
-//  - não pode ter dois usuários com o mesmo nome
-//  - não pode cadastrar o mesmo QR Code duas vezes (cada embalagem tem um código exclusivo)
+//  não pode ter dois usuários com o mesmo nome
+//  não pode cadastrar o mesmo QR Code duas vezes (cada embalagem tem um código exclusivo)
 let promessaDb = null;
 function conectar() {
   if (!promessaDb) {
