@@ -22,15 +22,27 @@ function senhaConfere(senha, salt, hashGuardado) {
   return crypto.timingSafeEqual(hash, guardado);
 }
 
-async function main() {
-  const db = await conectar();
-  const usuarios = db.collection('usuarios');
-  const qrcodes = db.collection('qrcodes');
-  const sessoes = db.collection('sessoes');
+const app = express();
+app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
 
-  const app = express();
-  app.use(express.json());
-  app.use(express.static(path.join(__dirname, 'public')));
+// as coleções são preenchidas na primeira requisição à API
+// (na Vercel não existe "iniciar o servidor", cada função sobe quando é chamada)
+let usuarios, qrcodes, sessoes;
+app.use('/api', async (req, res, next) => {
+  try {
+    if (!usuarios) {
+      const db = await conectar();
+      usuarios = db.collection('usuarios');
+      qrcodes = db.collection('qrcodes');
+      sessoes = db.collection('sessoes');
+    }
+    next();
+  } catch (erro) {
+    console.error('Falha ao conectar no MongoDB:', erro.message);
+    res.status(500).json({ erro: 'Erro ao conectar no banco de dados' });
+  }
+});
 
   // o express 4 não pega erro de função async sozinho,
   // então uso essa funçãozinha pra embrulhar as rotas
@@ -163,12 +175,12 @@ async function main() {
     res.json({ ok: true });
   }));
 
+
+// localmente: node server.js sobe o servidor. Na Vercel: só exporta o app.
+if (require.main === module) {
   app.listen(PORTA, () => {
     console.log('Servidor rodando em http://localhost:' + PORTA);
   });
 }
 
-main().catch(erro => {
-  console.error('Não consegui iniciar (o MongoDB está rodando?):', erro.message);
-  process.exit(1);
-});
+module.exports = app;

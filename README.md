@@ -26,7 +26,7 @@ cliente dono dele usando uma ferramenta de linha de comando.
 
 1. Ter o MongoDB rodando (porta 27017). Se não tiver instalado, dá pra subir com Docker:
    `docker run -d -p 27017:27017 --name mongo mongo` — ou usar o MongoDB Atlas e passar a
-   URL em `MONGO_URL`.
+   URL em `PROMOCAO_MONGODB_URI`.
 2. Instalar as dependências e iniciar:
    ```
    npm install
