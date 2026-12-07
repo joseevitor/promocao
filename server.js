@@ -1,8 +1,7 @@
-// ============================================================
 // Servidor (backend) da promoção.
 // - serve o PWA (pasta public)
 // - API: conta, login, QR Codes e inscrição de push
-// ============================================================
+
 const express = require('express');
 const path = require('path');
 const crypto = require('crypto');
@@ -80,7 +79,6 @@ app.use('/api', async (req, res, next) => {
     }
   }
 
-  // ---------- conta ----------
   app.post('/api/cadastro', tratar(async (req, res) => {
     const usuario = String(req.body.usuario || '').trim().toLowerCase();
     const senha = String(req.body.senha || '');
