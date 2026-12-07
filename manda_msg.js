@@ -1,11 +1,10 @@
-// ============================================================
 // Ferramenta de linha de comando da empresa.
 // Uso:  node manda_msg.js 123 "Parabéns, você foi sorteado!"
-//
+
 // 1) acha no banco o QR Code informado
 // 2) descobre qual cliente cadastrou ele
 // 3) manda a notificação push pro aparelho desse cliente
-// ============================================================
+
 const { webpush, cliente, conectar } = require('./config');
 
 async function main() {
